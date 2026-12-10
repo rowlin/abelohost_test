@@ -25,22 +25,12 @@ $config = require __DIR__ . '/config.php';
 $container = new Container();
 $container->set(DbInterface::class, static fn(): Db => new Db($config['db']));
 $container->set(RenderInterface::class, static fn(): View => new View($config['smarty']));
-$container->set(
-    CategoryRepositoryInterface::class,
-    static fn(Container $c): CategoryRepositoryInterface => new CategoryRepository($c->get(DbInterface::class))
-);
-$container->set(
-    PostRepositoryInterface::class,
-    static fn(Container $c): PostRepositoryInterface => new PostRepository($c->get(DbInterface::class))
-);
-$container->set(
-    CategoryServiceInterface::class,
-    static fn(Container $c): CategoryServiceInterface => new CategoryService($c->get(CategoryRepositoryInterface::class))
-);
-$container->set(
-    PostServiceInterface::class,
-    static fn(Container $c): PostServiceInterface => new PostService($c->get(PostRepositoryInterface::class))
-);
+$container->bind([
+    CategoryRepositoryInterface::class => CategoryRepository::class,
+    PostRepositoryInterface::class => PostRepository::class,
+    CategoryServiceInterface::class => CategoryService::class,
+    PostServiceInterface::class => PostService::class,
+]);
 
 try {
     (new Router($container))->dispatch($_SERVER['REQUEST_URI'] ?? '/');
