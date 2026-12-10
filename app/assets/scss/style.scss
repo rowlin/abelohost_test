@@ -1,0 +1,164 @@
+// Design tokens
+$bg: #f7f8fa;
+$surface: #ffffff;
+$text: #1f2933;
+$muted: #52606d;
+$border: #e5e7eb;
+$accent: #2563eb;
+$accent-hover: #1d4ed8;
+$meta: #7b8794;
+
+$font-stack: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+$radius: 12px;
+$card-min-width: 280px;
+
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    color-scheme: light;
+}
+
+body {
+    margin: 0;
+    font-family: $font-stack;
+    line-height: 1.5;
+    color: $text;
+    background: $bg;
+}
+
+.container {
+    width: min(1100px, 100% - 2rem);
+    margin-inline: auto;
+}
+
+.site-header {
+    background: $surface;
+    border-bottom: 1px solid $border;
+}
+
+.logo {
+    display: inline-block;
+    padding: 1rem 0;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: $text;
+    text-decoration: none;
+}
+
+main {
+    padding: 2rem 0 3rem;
+
+    h1 {
+        margin-top: 0;
+    }
+}
+
+.category {
+    margin-bottom: 3rem;
+
+    h2 {
+        margin-bottom: 0.25rem;
+    }
+}
+
+.category-actions {
+    margin-top: 1rem;
+    text-align: right;
+}
+
+.category-action {
+    display: inline-block;
+    margin: 0;
+}
+
+.button {
+    display: inline-block;
+    padding: 0.5rem 1rem;
+    font: inherit;
+    color: #ffffff;
+    white-space: nowrap;
+    cursor: pointer;
+    background: $accent;
+    border: 0;
+    border-radius: 8px;
+
+    &:hover {
+        background: $accent-hover;
+    }
+}
+
+.back {
+    a {
+        color: $accent;
+    }
+}
+
+.category-description {
+    margin-top: 0;
+    color: $muted;
+}
+
+.post-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax($card-min-width, 1fr));
+    gap: 1.25rem;
+}
+
+.post-card {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: $radius;
+
+    .post-image {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        background: $border;
+    }
+
+    .post-body {
+        padding: 1rem;
+
+        h3 {
+            margin: 0 0 0.5rem;
+            font-size: 1.05rem;
+        }
+
+        p {
+            margin: 0 0 0.75rem;
+            color: $muted;
+        }
+    }
+}
+
+.post-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: $meta;
+}
+
+.site-footer {
+    padding: 1rem 0;
+    font-size: 0.9rem;
+    color: $meta;
+    background: $surface;
+    border-top: 1px solid $border;
+}
+
+.error {
+    h1 {
+        margin: 0;
+        font-size: 4rem;
+    }
+
+    a {
+        color: $accent;
+    }
+}
