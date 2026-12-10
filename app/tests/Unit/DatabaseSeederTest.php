@@ -14,40 +14,40 @@ use Tests\Fakes\InMemoryDb;
 
 final class DatabaseSeederTest extends TestCase
 {
-    public function testSeedsRequestedCountsAndKeepsFourToEightPostsPerCategory(): void
+    public function testSeedsRequestedCountsAndKeepsFiveToTwelvePostsPerCategory(): void
     {
         $db = new InMemoryDb();
         $seeder = new DatabaseSeeder($db, new CategoryFactory(), new PostFactory());
 
-        $result = $seeder->run(5, 20);
+        $result = $seeder->run(5, 25);
 
-        $this->assertSame(['categories' => 5, 'posts' => 20], $result);
-        $this->assertCount(25, $db->inserts, '5 categories + 20 posts must be inserted');
+        $this->assertSame(['categories' => 5, 'posts' => 25], $result);
+        $this->assertCount(30, $db->inserts, '5 categories + 25 posts must be inserted');
 
         foreach ($this->linksPerCategory($db, 5) as $categoryId => $links) {
             $this->assertGreaterThanOrEqual(
                 DatabaseSeeder::MIN_POSTS_PER_CATEGORY,
                 $links,
-                "Category {$categoryId} must have at least 4 posts"
+                "Category {$categoryId} must have at least 5 posts"
             );
             $this->assertLessThanOrEqual(
                 DatabaseSeeder::MAX_POSTS_PER_CATEGORY,
                 $links,
-                "Category {$categoryId} must have at most 8 posts"
+                "Category {$categoryId} must have at most 12 posts"
             );
         }
     }
 
-    public function testNeverExceedsEightPostsPerCategory(): void
+    public function testNeverExceedsTwelvePostsPerCategory(): void
     {
         $db = new InMemoryDb();
         $seeder = new DatabaseSeeder($db, new CategoryFactory(), new PostFactory());
 
-        $seeder->run(3, 24);
+        $seeder->run(3, 36);
 
         $linksPerCategory = $this->linksPerCategory($db, 3);
 
-        $this->assertSame(24, array_sum($linksPerCategory));
+        $this->assertSame(36, array_sum($linksPerCategory));
         foreach ($linksPerCategory as $links) {
             $this->assertSame(DatabaseSeeder::MAX_POSTS_PER_CATEGORY, $links);
         }
@@ -58,7 +58,7 @@ final class DatabaseSeederTest extends TestCase
         $db = new InMemoryDb();
         $seeder = new DatabaseSeeder($db, new CategoryFactory(), new PostFactory());
 
-        $seeder->run(1, 4, true);
+        $seeder->run(1, 5, true);
 
         $queries = array_column($db->executes, 'query');
 
@@ -68,7 +68,7 @@ final class DatabaseSeederTest extends TestCase
         $this->assertSame('TRUNCATE TABLE posts', $queries[3]);
         $this->assertSame('TRUNCATE TABLE categories', $queries[4]);
         $this->assertSame('SET FOREIGN_KEY_CHECKS = 1', $queries[5]);
-        $this->assertCount(5, $db->inserts, 'One category and four posts must be inserted');
+        $this->assertCount(6, $db->inserts, 'One category and five posts must be inserted');
     }
 
     #[DataProvider('invalidCounts')]
@@ -85,8 +85,8 @@ final class DatabaseSeederTest extends TestCase
      */
     public static function invalidCounts(): iterable
     {
-        yield 'too few posts' => [3, 11];
-        yield 'too many posts' => [3, 25];
+        yield 'too few posts' => [3, 14];
+        yield 'too many posts' => [3, 37];
     }
 
     /**

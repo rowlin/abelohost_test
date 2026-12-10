@@ -10,9 +10,9 @@ use Database\Factories\PostFactory;
 
 final class DatabaseSeeder
 {
-    public const MIN_POSTS_PER_CATEGORY = 4;
+    public const MIN_POSTS_PER_CATEGORY = 5;
 
-    public const MAX_POSTS_PER_CATEGORY = 8;
+    public const MAX_POSTS_PER_CATEGORY = 12;
 
     private const SECOND_CATEGORY_CHANCE = 5;
 
