@@ -16,8 +16,20 @@ use PHPUnit\Framework\TestCase;
 
 final class CategoryControllerTest extends TestCase
 {
-    public function testRendersCategoryWithAllPosts(): void
+    protected function setUp(): void
     {
+        $_GET = [];
+    }
+
+    protected function tearDown(): void
+    {
+        $_GET = [];
+    }
+
+    public function testRendersPaginatedAndSortedPosts(): void
+    {
+        $_GET = ['sort' => 'views', 'page' => '2'];
+
         $category = new Category(7, 'Technology', 'Category description.');
         $post = new Post(
             1,
@@ -33,7 +45,17 @@ final class CategoryControllerTest extends TestCase
         $categoryService->expects($this->once())->method('getById')->with(7)->willReturn($category);
 
         $postService = $this->createMock(PostServiceInterface::class);
-        $postService->expects($this->once())->method('getForCategory')->with(7)->willReturn([$post]);
+        $postService->expects($this->once())
+            ->method('getPaginatedForCategory')
+            ->with(7, 'views', 2)
+            ->willReturn([
+                'posts' => [$post],
+                'total' => 6,
+                'page' => 2,
+                'pages' => 2,
+                'perPage' => 5,
+                'sort' => 'views',
+            ]);
 
         $renderer = $this->createMock(RenderInterface::class);
         $renderer->expects($this->once())->method('render')->with(
@@ -41,9 +63,39 @@ final class CategoryControllerTest extends TestCase
             $this->callback(static function (array $data) use ($category, $post): bool {
                 return $data['title'] === $category->title
                     && $data['category'] === $category
-                    && $data['posts'] === [$post];
+                    && $data['posts'] === [$post]
+                    && $data['sort'] === 'views'
+                    && $data['page'] === 2
+                    && $data['pages'] === 2
+                    && $data['total'] === 6;
             })
         );
+
+        (new CategoryController($renderer, $categoryService, $postService))->index('7');
+    }
+
+    public function testDefaultsToDateAndFirstPage(): void
+    {
+        $category = new Category(7, 'Technology', 'Category description.');
+
+        $categoryService = $this->createMock(CategoryServiceInterface::class);
+        $categoryService->method('getById')->willReturn($category);
+
+        $postService = $this->createMock(PostServiceInterface::class);
+        $postService->expects($this->once())
+            ->method('getPaginatedForCategory')
+            ->with(7, 'date', 1)
+            ->willReturn([
+                'posts' => [],
+                'total' => 0,
+                'page' => 1,
+                'pages' => 1,
+                'perPage' => 5,
+                'sort' => 'date',
+            ]);
+
+        $renderer = $this->createMock(RenderInterface::class);
+        $renderer->expects($this->once())->method('render');
 
         (new CategoryController($renderer, $categoryService, $postService))->index('7');
     }

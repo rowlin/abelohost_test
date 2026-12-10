@@ -36,13 +36,15 @@ final class DatabaseSeeder
             );
         }
 
-        $this->db->transaction(function () use ($categoryCount, $postCount, $fresh): void {
-            if ($fresh) {
-                $this->db->execute('DELETE FROM post_category');
-                $this->db->execute('DELETE FROM posts');
-                $this->db->execute('DELETE FROM categories');
-            }
+        if ($fresh) {
+            $this->db->execute('SET FOREIGN_KEY_CHECKS = 0');
+            $this->db->execute('TRUNCATE TABLE post_category');
+            $this->db->execute('TRUNCATE TABLE posts');
+            $this->db->execute('TRUNCATE TABLE categories');
+            $this->db->execute('SET FOREIGN_KEY_CHECKS = 1');
+        }
 
+        $this->db->transaction(function () use ($categoryCount, $postCount): void {
             $categoryIds = [];
             for ($i = 1; $i <= $categoryCount; $i++) {
                 $categoryIds[] = $this->db->insert(

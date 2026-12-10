@@ -17,26 +17,37 @@ final class PostRepository implements PostRepositoryInterface
 
     public function latestByCategory(int $categoryId, int $limit): array
     {
-        return $this->selectByCategory($categoryId, max(1, $limit));
+        return $this->selectByCategory($categoryId, 'date', max(1, $limit), 0);
     }
 
-    public function allByCategory(int $categoryId): array
+    public function paginateByCategory(int $categoryId, string $sort, int $limit, int $offset): array
     {
-        return $this->selectByCategory($categoryId, null);
+        return $this->selectByCategory($categoryId, $sort, max(1, $limit), max(0, $offset));
     }
 
-    private function selectByCategory(int $categoryId, ?int $limit): array
+    public function countByCategory(int $categoryId): int
     {
+        $row = $this->db->selectOne(
+            'SELECT COUNT(*) AS total FROM post_category WHERE category_id = :category_id',
+            ['category_id' => $categoryId]
+        );
+
+        return (int) ($row['total'] ?? 0);
+    }
+
+    private function selectByCategory(int $categoryId, string $sort, int $limit, int $offset): array
+    {
+        $orderBy = $sort === 'views'
+            ? 'p.views DESC, p.id DESC'
+            : 'p.created_at DESC, p.id DESC';
+
+        // LIMIT/OFFSET cannot be string-bound parameters with native prepares, so cast them in SQL.
         $query = 'SELECT p.id, p.title, p.description, p.content, p.image, p.views, p.created_at
                   FROM posts p
                   INNER JOIN post_category pc ON pc.post_id = p.id
                   WHERE pc.category_id = :category_id
-                  ORDER BY p.created_at DESC, p.id DESC';
-
-        // LIMIT cannot be a string-bound parameter with native prepares, so cast it in SQL.
-        if ($limit !== null) {
-            $query .= ' LIMIT ' . $limit;
-        }
+                  ORDER BY ' . $orderBy . '
+                  LIMIT ' . $limit . ' OFFSET ' . $offset;
 
         return array_map([$this, 'mapPost'], $this->db->select($query, ['category_id' => $categoryId]));
     }

@@ -100,6 +100,74 @@ main {
     color: $muted;
 }
 
+.category-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    margin: 1.25rem 0;
+    font-size: 0.95rem;
+    color: $muted;
+}
+
+.sort-control {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    align-items: center;
+}
+
+.sort-link {
+    padding: 0.25rem 0.6rem;
+    color: $accent;
+    text-decoration: none;
+    border-radius: 6px;
+
+    &:hover {
+        background: rgba($accent, 0.1);
+    }
+
+    &.active {
+        color: #ffffff;
+        background: $accent;
+    }
+}
+
+.post-total {
+    color: $meta;
+}
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.4rem;
+    margin-top: 1.5rem;
+}
+
+.page {
+    display: inline-block;
+    min-width: 2rem;
+    padding: 0.35rem 0.65rem;
+    text-align: center;
+    color: $accent;
+    text-decoration: none;
+    background: $surface;
+    border: 1px solid $border;
+    border-radius: 6px;
+
+    &:hover {
+        background: rgba($accent, 0.1);
+    }
+
+    &.active {
+        color: #ffffff;
+        background: $accent;
+        border-color: $accent;
+    }
+}
+
 .post-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax($card-min-width, 1fr));

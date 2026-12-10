@@ -14,7 +14,7 @@ interface PostServiceInterface
     public function getLatestForCategory(int $categoryId, int $limit = 3): array;
 
     /**
-     * @return Post[]
+     * @return array{posts: Post[], total: int, page: int, pages: int, perPage: int, sort: string}
      */
-    public function getForCategory(int $categoryId): array;
+    public function getPaginatedForCategory(int $categoryId, string $sort, int $page): array;
 }

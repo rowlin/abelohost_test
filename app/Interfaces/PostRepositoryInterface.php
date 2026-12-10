@@ -16,5 +16,7 @@ interface PostRepositoryInterface
     /**
      * @return Post[]
      */
-    public function allByCategory(int $categoryId): array;
+    public function paginateByCategory(int $categoryId, string $sort, int $limit, int $offset): array;
+
+    public function countByCategory(int $categoryId): int;
 }

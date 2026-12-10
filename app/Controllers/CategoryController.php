@@ -31,10 +31,22 @@ final class CategoryController extends Controller
             throw new NotFoundException();
         }
 
+        $sort = $_GET['sort'] ?? 'date';
+        $sort = is_string($sort) ? $sort : 'date';
+
+        $page = $_GET['page'] ?? '1';
+        $page = is_string($page) && ctype_digit($page) ? (int) $page : 1;
+
+        $pageData = $this->postService->getPaginatedForCategory($category->id, $sort, $page);
+
         $this->render('category.tpl', [
             'title' => $category->title,
             'category' => $category,
-            'posts' => $this->postService->getForCategory($category->id),
+            'posts' => $pageData['posts'],
+            'sort' => $pageData['sort'],
+            'page' => $pageData['page'],
+            'pages' => $pageData['pages'],
+            'total' => $pageData['total'],
         ]);
     }
 }

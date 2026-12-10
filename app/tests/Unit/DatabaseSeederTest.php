@@ -62,9 +62,11 @@ final class DatabaseSeederTest extends TestCase
 
         $queries = array_column($db->executes, 'query');
 
-        $this->assertSame('DELETE FROM post_category', $queries[0]);
-        $this->assertSame('DELETE FROM posts', $queries[1]);
-        $this->assertSame('DELETE FROM categories', $queries[2]);
+        $this->assertSame('SET FOREIGN_KEY_CHECKS = 0', $queries[0]);
+        $this->assertSame('TRUNCATE TABLE post_category', $queries[1]);
+        $this->assertSame('TRUNCATE TABLE posts', $queries[2]);
+        $this->assertSame('TRUNCATE TABLE categories', $queries[3]);
+        $this->assertSame('SET FOREIGN_KEY_CHECKS = 1', $queries[4]);
         $this->assertCount(5, $db->inserts, 'One category and four posts must be inserted');
     }
 
