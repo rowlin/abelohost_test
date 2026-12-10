@@ -65,6 +65,10 @@ final class PostFactory
     /** @var array<string, true> */
     private array $usedTitles = [];
 
+    private const MIN_PARAGRAPHS = 3;
+
+    private const MAX_PARAGRAPHS = 12;
+
     /**
      * @return array{title: string, description: string, content: string, image: string, views: int, created_at: string}
      */
@@ -79,19 +83,32 @@ final class PostFactory
         }
         $this->usedTitles[$title] = true;
 
-        $content = implode("\n\n", [
-            self::PARAGRAPHS[$index % count(self::PARAGRAPHS)],
-            self::PARAGRAPHS[($index * 3) % count(self::PARAGRAPHS)],
-            self::PARAGRAPHS[($index * 7) % count(self::PARAGRAPHS)],
-        ]);
-
         return [
             'title' => $title,
             'description' => self::DESCRIPTIONS[$index % count(self::DESCRIPTIONS)],
-            'content' => $content,
+            'content' => $this->randomContent(),
             'image' => 'https://picsum.photos/seed/abelohost-' . $index . '/640/400',
             'views' => random_int(0, 500),
             'created_at' => date('Y-m-d H:i:s', time() - random_int(0, 180 * 86400)),
         ];
+    }
+
+    private function randomContent(): string
+    {
+        $paragraphs = [];
+        $paragraphCount = random_int(self::MIN_PARAGRAPHS, self::MAX_PARAGRAPHS);
+
+        for ($p = 0; $p < $paragraphCount; $p++) {
+            $sentences = [];
+            $sentenceCount = random_int(2, 5);
+
+            for ($s = 0; $s < $sentenceCount; $s++) {
+                $sentences[] = self::PARAGRAPHS[array_rand(self::PARAGRAPHS)];
+            }
+
+            $paragraphs[] = implode(' ', $sentences);
+        }
+
+        return implode("\n\n", $paragraphs);
     }
 }

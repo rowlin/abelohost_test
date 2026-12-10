@@ -18,11 +18,22 @@ if (isset($options['help'])) {
 }
 
 $categoryCount = positiveInt($options['categories'] ?? '3', 1000, 'categories');
-$postCount = positiveInt($options['posts'] ?? '9', 100000, 'posts');
+$postCount = positiveInt($options['posts'] ?? '15', 100000, 'posts');
 $wait = nonNegativeInt($options['wait'] ?? '0', 300, 'wait');
 $fresh = isset($options['fresh']);
 
 $container = require __DIR__ . '/../bootstrap.php';
+
+$minPosts = $categoryCount * DatabaseSeeder::MIN_POSTS_PER_CATEGORY;
+$maxPosts = $categoryCount * DatabaseSeeder::MAX_POSTS_PER_CATEGORY;
+if ($postCount < $minPosts || $postCount > $maxPosts) {
+    fwrite(
+        STDERR,
+        "Error: with {$categoryCount} categories, --posts must be between {$minPosts} and {$maxPosts} (4-8 per category).\n"
+    );
+    exit(1);
+}
+
 $db = $container->get(DbInterface::class);
 
 $deadline = time() + $wait;
@@ -38,10 +49,6 @@ while (true) {
 
         sleep(1);
     }
-}
-
-if ($postCount < $categoryCount * 3) {
-    fwrite(STDERR, "Note: some categories will show fewer than 3 posts on the home page.\n");
 }
 
 try {
@@ -84,10 +91,12 @@ Usage: php bin/seed.php [options]
 
 Options:
   --categories=N  Number of categories (default 3, max 1000)
-  --posts=M       Number of posts (default 9, max 100000)
+  --posts=M       Number of posts (default 15, max 100000)
   --fresh         Delete existing categories and posts before seeding
   --wait=SECONDS  Wait for the database (default 0, max 300)
   --help          Show this help
+
+Posts per category must be between 4 and 8: M from 4N to 8N.
 
 USAGE);
 }

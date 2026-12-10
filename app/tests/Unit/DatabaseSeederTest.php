@@ -1,0 +1,104 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Tests\Unit;
+
+use Database\Factories\CategoryFactory;
+use Database\Factories\PostFactory;
+use Database\Seeders\DatabaseSeeder;
+use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
+use Tests\Fakes\InMemoryDb;
+
+final class DatabaseSeederTest extends TestCase
+{
+    public function testSeedsRequestedCountsAndKeepsFourToEightPostsPerCategory(): void
+    {
+        $db = new InMemoryDb();
+        $seeder = new DatabaseSeeder($db, new CategoryFactory(), new PostFactory());
+
+        $result = $seeder->run(5, 20);
+
+        $this->assertSame(['categories' => 5, 'posts' => 20], $result);
+        $this->assertCount(25, $db->inserts, '5 categories + 20 posts must be inserted');
+
+        foreach ($this->linksPerCategory($db, 5) as $categoryId => $links) {
+            $this->assertGreaterThanOrEqual(
+                DatabaseSeeder::MIN_POSTS_PER_CATEGORY,
+                $links,
+                "Category {$categoryId} must have at least 4 posts"
+            );
+            $this->assertLessThanOrEqual(
+                DatabaseSeeder::MAX_POSTS_PER_CATEGORY,
+                $links,
+                "Category {$categoryId} must have at most 8 posts"
+            );
+        }
+    }
+
+    public function testNeverExceedsEightPostsPerCategory(): void
+    {
+        $db = new InMemoryDb();
+        $seeder = new DatabaseSeeder($db, new CategoryFactory(), new PostFactory());
+
+        $seeder->run(3, 24);
+
+        $linksPerCategory = $this->linksPerCategory($db, 3);
+
+        $this->assertSame(24, array_sum($linksPerCategory));
+        foreach ($linksPerCategory as $links) {
+            $this->assertSame(DatabaseSeeder::MAX_POSTS_PER_CATEGORY, $links);
+        }
+    }
+
+    public function testFreshSeedClearsTablesBeforeInserting(): void
+    {
+        $db = new InMemoryDb();
+        $seeder = new DatabaseSeeder($db, new CategoryFactory(), new PostFactory());
+
+        $seeder->run(1, 4, true);
+
+        $queries = array_column($db->executes, 'query');
+
+        $this->assertSame('DELETE FROM post_category', $queries[0]);
+        $this->assertSame('DELETE FROM posts', $queries[1]);
+        $this->assertSame('DELETE FROM categories', $queries[2]);
+        $this->assertCount(5, $db->inserts, 'One category and four posts must be inserted');
+    }
+
+    #[DataProvider('invalidCounts')]
+    public function testRejectsCountsOutsideFourToEightPostsPerCategory(int $categories, int $posts): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        (new DatabaseSeeder(new InMemoryDb(), new CategoryFactory(), new PostFactory()))
+            ->run($categories, $posts);
+    }
+
+    /**
+     * @return iterable<string, array{int, int}>
+     */
+    public static function invalidCounts(): iterable
+    {
+        yield 'too few posts' => [3, 11];
+        yield 'too many posts' => [3, 25];
+    }
+
+    /**
+     * @return array<int, int>
+     */
+    private function linksPerCategory(InMemoryDb $db, int $categoryCount): array
+    {
+        $links = array_fill(1, $categoryCount, 0);
+
+        foreach ($db->executes as $execute) {
+            if (str_contains($execute['query'], 'INSERT INTO post_category')) {
+                $links[$execute['params']['category_id']]++;
+            }
+        }
+
+        return $links;
+    }
+}

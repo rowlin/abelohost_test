@@ -16,5 +16,13 @@
             "Interfaces\\": "Interfaces/",
             "Database\\": "Database/"
         }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Tests\\": "tests/"
+        }
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.5"
     }
 }
