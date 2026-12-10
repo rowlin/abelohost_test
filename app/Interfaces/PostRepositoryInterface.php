@@ -12,4 +12,9 @@ interface PostRepositoryInterface
      * @return Post[]
      */
     public function latestByCategory(int $categoryId, int $limit): array;
+
+    /**
+     * @return Post[]
+     */
+    public function allByCategory(int $categoryId): array;
 }

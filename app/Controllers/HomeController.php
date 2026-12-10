@@ -24,6 +24,7 @@ final class HomeController extends Controller
         $sections = [];
         foreach ($this->categoryService->getAllWithPosts() as $category) {
             $sections[] = [
+                'id' => $category->id,
                 'title' => $category->title,
                 'description' => $category->description,
                 'posts' => $this->postService->getLatestForCategory($category->id),
@@ -31,7 +32,7 @@ final class HomeController extends Controller
         }
 
         $this->render('home.tpl', [
-            'title' => 'Главная',
+            'title' => 'Home',
             'sections' => $sections,
         ]);
     }

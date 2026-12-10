@@ -14,4 +14,6 @@ interface CategoryServiceInterface
      * @return Category[]
      */
     public function getAllWithPosts(): array;
+
+    public function getById(int $id): ?Category;
 }

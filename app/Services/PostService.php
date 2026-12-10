@@ -19,4 +19,9 @@ final class PostService implements PostServiceInterface
     {
         return $this->posts->latestByCategory($categoryId, max(1, $limit));
     }
+
+    public function getForCategory(int $categoryId): array
+    {
+        return $this->posts->allByCategory($categoryId);
+    }
 }

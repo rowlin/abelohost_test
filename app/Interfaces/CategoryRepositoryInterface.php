@@ -12,4 +12,6 @@ interface CategoryRepositoryInterface
      * @return Category[]
      */
     public function allWithPosts(): array;
+
+    public function findById(int $id): ?Category;
 }

@@ -12,7 +12,7 @@ try {
     (new Router($container))->dispatch($_SERVER['REQUEST_URI'] ?? '/');
 } catch (NotFoundException) {
     http_response_code(404);
-    $container->get(RenderInterface::class)->render('404.tpl', ['title' => 'Страница не найдена']);
+    $container->get(RenderInterface::class)->render('404.tpl', ['title' => 'Page not found']);
 } catch (Throwable $e) {
     error_log((string) $e);
     http_response_code(500);

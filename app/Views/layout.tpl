@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{$title|default:'Блог'} — Abelohost Blog</title>
-    <link rel="stylesheet" href="/assets/css/style.css">
+    <title>{$title|default:'Blog'} — Abelohost Blog</title>
+    <link rel="stylesheet" href="/assets/css/style.css?v=2">
 </head>
 <body>
 <header class="site-header">

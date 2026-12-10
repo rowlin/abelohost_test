@@ -6,6 +6,7 @@ namespace Services;
 
 use Interfaces\CategoryRepositoryInterface;
 use Interfaces\CategoryServiceInterface;
+use Models\Category;
 
 final class CategoryService implements CategoryServiceInterface
 {
@@ -16,5 +17,10 @@ final class CategoryService implements CategoryServiceInterface
     public function getAllWithPosts(): array
     {
         return $this->categories->allWithPosts();
+    }
+
+    public function getById(int $id): ?Category
+    {
+        return $this->categories->findById($id);
     }
 }
