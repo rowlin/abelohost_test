@@ -21,6 +21,9 @@ $card-min-width: 280px;
 }
 
 body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
     margin: 0;
     font-family: $font-stack;
     line-height: 1.5;
@@ -48,6 +51,7 @@ body {
 }
 
 main {
+    flex: 1;
     padding: 2rem 0 3rem;
 
     h1 {
@@ -80,12 +84,12 @@ main {
     color: #ffffff;
     white-space: nowrap;
     cursor: pointer;
-    background: $accent;
+    background: #6b7280;
     border: 0;
     border-radius: 8px;
 
     &:hover {
-        background: $accent-hover;
+        background: #4b5563;
     }
 }
 
@@ -182,6 +186,10 @@ main {
     border: 1px solid $border;
     border-radius: $radius;
 
+    .post-image-link {
+        display: block;
+    }
+
     .post-image {
         display: block;
         width: 100%;
@@ -196,6 +204,15 @@ main {
         h3 {
             margin: 0 0 0.5rem;
             font-size: 1.05rem;
+
+            a {
+                color: inherit;
+                text-decoration: none;
+
+                &:hover {
+                    color: $accent;
+                }
+            }
         }
 
         p {
@@ -203,6 +220,62 @@ main {
             color: $muted;
         }
     }
+}
+
+.post-full {
+    h1 {
+        margin: 1rem 0 0.5rem;
+    }
+}
+
+.post-full-image {
+    display: block;
+    width: 100%;
+    max-height: 420px;
+    object-fit: cover;
+    background: $border;
+    border-radius: $radius;
+}
+
+.post-lead {
+    font-size: 1.1rem;
+    color: $muted;
+}
+
+.post-full-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.9rem;
+    color: $meta;
+}
+
+.post-categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin: 1rem 0 1.5rem;
+
+    a {
+        padding: 0.2rem 0.6rem;
+        font-size: 0.85rem;
+        color: $accent;
+        text-decoration: none;
+        background: rgba($accent, 0.08);
+        border-radius: 999px;
+
+        &:hover {
+            background: rgba($accent, 0.16);
+        }
+    }
+}
+
+.post-content {
+    line-height: 1.7;
+    white-space: pre-line;
+}
+
+.similar {
+    margin-top: 2.5rem;
 }
 
 .post-meta {
@@ -215,9 +288,19 @@ main {
 .site-footer {
     padding: 1rem 0;
     font-size: 0.9rem;
+    text-align: center;
     color: $meta;
     background: $surface;
     border-top: 1px solid $border;
+
+    a {
+        color: $accent;
+        text-decoration: none;
+
+        &:hover {
+            text-decoration: underline;
+        }
+    }
 }
 
 .error {

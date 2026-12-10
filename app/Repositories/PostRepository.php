@@ -7,6 +7,7 @@ namespace Repositories;
 use Interfaces\PostRepositoryInterface;
 use Core\Interfaces\DbInterface;
 use DateTimeImmutable;
+use Models\Category;
 use Models\Post;
 
 final class PostRepository implements PostRepositoryInterface
@@ -33,6 +34,57 @@ final class PostRepository implements PostRepositoryInterface
         );
 
         return (int) ($row['total'] ?? 0);
+    }
+
+    public function findById(int $id): ?Post
+    {
+        $row = $this->db->selectOne(
+            'SELECT id, title, description, content, image, views, created_at FROM posts WHERE id = :id',
+            ['id' => $id]
+        );
+
+        return $row === null ? null : $this->mapPost($row);
+    }
+
+    public function categoriesByPost(int $postId): array
+    {
+        $rows = $this->db->select(
+            'SELECT c.id, c.title, c.description
+             FROM categories c
+             INNER JOIN post_category pc ON pc.category_id = c.id
+             WHERE pc.post_id = :post_id
+             ORDER BY c.title',
+            ['post_id' => $postId]
+        );
+
+        return array_map([$this, 'mapCategory'], $rows);
+    }
+
+    public function similarById(int $postId, int $limit): array
+    {
+        $categoryIds = array_map(
+            static fn (array $row): int => (int) $row['category_id'],
+            $this->db->select(
+                'SELECT category_id FROM post_category WHERE post_id = :post_id',
+                ['post_id' => $postId]
+            )
+        );
+
+        if ($categoryIds === []) {
+            return [];
+        }
+
+        // DISTINCT keeps a post that shares two categories with the current one from appearing twice.
+        $placeholders = implode(',', array_fill(0, count($categoryIds), '?'));
+        $query = 'SELECT DISTINCT p.id, p.title, p.description, p.content, p.image, p.views, p.created_at
+                  FROM posts p
+                  INNER JOIN post_category pc ON pc.post_id = p.id
+                  WHERE pc.category_id IN (' . $placeholders . ')
+                  AND p.id <> ?
+                  ORDER BY p.created_at DESC, p.id DESC
+                  LIMIT ' . max(1, $limit);
+
+        return array_map([$this, 'mapPost'], $this->db->select($query, [...$categoryIds, $postId]));
     }
 
     private function selectByCategory(int $categoryId, string $sort, int $limit, int $offset): array
@@ -62,6 +114,15 @@ final class PostRepository implements PostRepositoryInterface
             $row['image'],
             (int) $row['views'],
             new DateTimeImmutable($row['created_at']),
+        );
+    }
+
+    private function mapCategory(array $row): Category
+    {
+        return new Category(
+            (int) $row['id'],
+            $row['title'],
+            $row['description'],
         );
     }
 }

@@ -9,7 +9,7 @@
 <body>
 <header class="site-header">
     <div class="container">
-        <a class="logo" href="/">Abelohost Blog</a>
+        <a class="logo" href="/">Abelohost</a>
     </div>
 </header>
 
@@ -18,7 +18,9 @@
 </main>
 
 <footer class="site-footer">
-    <div class="container">© 2026 Abelohost Blog</div>
+    <div class="container">
+        <a href="https://github.com/rowlin/abelohost_test">Github</a>
+    </div>
 </footer>
 </body>
 </html>

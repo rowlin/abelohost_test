@@ -6,6 +6,7 @@ namespace Services;
 
 use Interfaces\PostRepositoryInterface;
 use Interfaces\PostServiceInterface;
+use Models\Post;
 
 final class PostService implements PostServiceInterface
 {
@@ -13,13 +14,11 @@ final class PostService implements PostServiceInterface
 
     public const SORT_VIEWS = 'views';
 
-    public const PER_PAGE = 5;
+    public const PER_PAGE = 6;
 
     private const DEFAULT_LIMIT = 3;
 
-    public function __construct(private readonly PostRepositoryInterface $posts)
-    {
-    }
+    public function __construct(private readonly PostRepositoryInterface $posts) {}
 
     public function getLatestForCategory(int $categoryId, int $limit = self::DEFAULT_LIMIT): array
     {
@@ -43,5 +42,20 @@ final class PostService implements PostServiceInterface
             'perPage' => $perPage,
             'sort' => $sort,
         ];
+    }
+
+    public function getById(int $id): ?Post
+    {
+        return $this->posts->findById($id);
+    }
+
+    public function getCategories(int $postId): array
+    {
+        return $this->posts->categoriesByPost($postId);
+    }
+
+    public function getSimilar(int $postId, int $limit = self::DEFAULT_LIMIT): array
+    {
+        return $this->posts->similarById($postId, max(1, $limit));
     }
 }
