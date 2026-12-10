@@ -1,5 +1,19 @@
 {
+    "name": "rowlin/abelohost-blog",
+    "description": "Blog with categories and posts",
+    "type": "project",
     "require": {
+        "php": ">=8.1",
         "smarty/smarty": "^5.9"
+    },
+    "autoload": {
+        "psr-4": {
+            "Core\\": "Core/",
+            "Controllers\\": "Controllers/",
+            "Models\\": "Models/",
+            "Repositories\\": "Repositories/",
+            "Services\\": "Services/",
+            "Contracts\\": "Contracts/"
+        }
     }
 }

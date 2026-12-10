@@ -8,4 +8,10 @@ $baseDir = dirname($vendorDir);
 return array(
     'Symfony\\Polyfill\\Mbstring\\' => array($vendorDir . '/symfony/polyfill-mbstring'),
     'Smarty\\' => array($vendorDir . '/smarty/smarty/src'),
+    'Services\\' => array($baseDir . '/Services'),
+    'Repositories\\' => array($baseDir . '/Repositories'),
+    'Models\\' => array($baseDir . '/Models'),
+    'Core\\' => array($baseDir . '/Core'),
+    'Controllers\\' => array($baseDir . '/Controllers'),
+    'Contracts\\' => array($baseDir . '/Contracts'),
 );

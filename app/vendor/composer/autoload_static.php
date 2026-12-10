@@ -16,6 +16,21 @@ class ComposerStaticInit7b75e8ae3546009c261c7a0e0ce55e53
         array (
             'Symfony\\Polyfill\\Mbstring\\' => 26,
             'Smarty\\' => 7,
+            'Services\\' => 9,
+        ),
+        'R' => 
+        array (
+            'Repositories\\' => 13,
+        ),
+        'M' => 
+        array (
+            'Models\\' => 7,
+        ),
+        'C' => 
+        array (
+            'Core\\' => 5,
+            'Controllers\\' => 12,
+            'Contracts\\' => 10,
         ),
     );
 
@@ -27,6 +42,30 @@ class ComposerStaticInit7b75e8ae3546009c261c7a0e0ce55e53
         'Smarty\\' => 
         array (
             0 => __DIR__ . '/..' . '/smarty/smarty/src',
+        ),
+        'Services\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Services',
+        ),
+        'Repositories\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Repositories',
+        ),
+        'Models\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Models',
+        ),
+        'Core\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Core',
+        ),
+        'Controllers\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Controllers',
+        ),
+        'Contracts\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Contracts',
         ),
     );
 
