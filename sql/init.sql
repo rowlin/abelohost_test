@@ -1,5 +1,6 @@
 SET NAMES utf8mb4;
 
+DROP TABLE IF EXISTS post_views;
 DROP TABLE IF EXISTS post_category;
 DROP TABLE IF EXISTS posts;
 DROP TABLE IF EXISTS categories;
@@ -30,6 +31,14 @@ CREATE TABLE post_category (
     KEY idx_post_category_category (category_id),
     CONSTRAINT fk_post_category_post FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE,
     CONSTRAINT fk_post_category_category FOREIGN KEY (category_id) REFERENCES categories (id) ON DELETE CASCADE
+) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
+
+CREATE TABLE post_views (
+    post_id INT UNSIGNED NOT NULL,
+    ip VARCHAR(45) NOT NULL,
+    viewed_at DATETIME NOT NULL,
+    PRIMARY KEY (post_id, ip),
+    CONSTRAINT fk_post_views_post FOREIGN KEY (post_id) REFERENCES posts (id) ON DELETE CASCADE
 ) ENGINE = InnoDB DEFAULT CHARSET = utf8mb4;
 
 INSERT INTO categories (id, title, description) VALUES

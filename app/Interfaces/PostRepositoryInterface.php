@@ -23,6 +23,8 @@ interface PostRepositoryInterface
 
     public function findById(int $id): ?Post;
 
+    public function tryRegisterView(int $postId, string $ip): bool;
+
     /**
      * @return Category[]
      */

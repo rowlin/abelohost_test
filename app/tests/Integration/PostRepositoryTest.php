@@ -46,6 +46,14 @@ final class PostRepositoryTest extends TestCase
                 PRIMARY KEY (post_id, category_id)
             )'
         );
+        $this->db->execute(
+            'CREATE TEMPORARY TABLE post_views (
+                post_id INT UNSIGNED NOT NULL,
+                ip VARCHAR(45) NOT NULL,
+                viewed_at DATETIME NOT NULL,
+                PRIMARY KEY (post_id, ip)
+            )'
+        );
 
         $this->db->execute(
             "INSERT INTO categories (id, title, description) VALUES
@@ -73,6 +81,7 @@ final class PostRepositoryTest extends TestCase
 
     protected function tearDown(): void
     {
+        $this->db->execute('DROP TEMPORARY TABLE IF EXISTS post_views');
         $this->db->execute('DROP TEMPORARY TABLE IF EXISTS post_category');
         $this->db->execute('DROP TEMPORARY TABLE IF EXISTS posts');
         $this->db->execute('DROP TEMPORARY TABLE IF EXISTS categories');
@@ -106,5 +115,18 @@ final class PostRepositoryTest extends TestCase
             static fn ($post): int => $post->id,
             $this->posts->similarById(1, 2)
         ));
+    }
+
+    public function testRegistersViewOncePerIpAndPost(): void
+    {
+        $this->assertTrue($this->posts->tryRegisterView(1, '203.0.113.7'));
+        $this->assertFalse($this->posts->tryRegisterView(1, '203.0.113.7'));
+        $this->assertTrue($this->posts->tryRegisterView(1, '203.0.113.8'));
+
+        // A different article counts the same IP again.
+        $this->assertTrue($this->posts->tryRegisterView(2, '203.0.113.7'));
+
+        $this->assertSame(12, $this->posts->findById(1)->views);
+        $this->assertSame(21, $this->posts->findById(2)->views);
     }
 }

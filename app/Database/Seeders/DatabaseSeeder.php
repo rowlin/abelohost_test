@@ -38,6 +38,7 @@ final class DatabaseSeeder
 
         if ($fresh) {
             $this->db->execute('SET FOREIGN_KEY_CHECKS = 0');
+            $this->db->execute('TRUNCATE TABLE post_views');
             $this->db->execute('TRUNCATE TABLE post_category');
             $this->db->execute('TRUNCATE TABLE posts');
             $this->db->execute('TRUNCATE TABLE categories');

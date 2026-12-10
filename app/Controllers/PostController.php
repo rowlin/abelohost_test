@@ -8,12 +8,14 @@ use Core\Controller;
 use Core\Exceptions\NotFoundException;
 use Core\Interfaces\RenderInterface;
 use Interfaces\PostServiceInterface;
+use Interfaces\PostViewServiceInterface;
 
 final class PostController extends Controller
 {
     public function __construct(
         RenderInterface $renderer,
         private readonly PostServiceInterface $postService,
+        private readonly PostViewServiceInterface $postViews,
     ) {
         parent::__construct($renderer);
     }
@@ -27,6 +29,10 @@ final class PostController extends Controller
         $post = $this->postService->getById((int) $id);
         if ($post === null) {
             throw new NotFoundException();
+        }
+
+        if ($this->postViews->register($post->id, $_SERVER['REMOTE_ADDR'] ?? '')) {
+            $post = $this->postService->getById($post->id) ?? $post;
         }
 
         $this->render('post.tpl', [

@@ -11,10 +11,12 @@ use Interfaces\CategoryRepositoryInterface;
 use Interfaces\CategoryServiceInterface;
 use Interfaces\PostRepositoryInterface;
 use Interfaces\PostServiceInterface;
+use Interfaces\PostViewServiceInterface;
 use Repositories\CategoryRepository;
 use Repositories\PostRepository;
 use Services\CategoryService;
 use Services\PostService;
+use Services\PostViewService;
 
 require __DIR__ . '/vendor/autoload.php';
 
@@ -28,6 +30,7 @@ $container->bind([
     PostRepositoryInterface::class => PostRepository::class,
     CategoryServiceInterface::class => CategoryService::class,
     PostServiceInterface::class => PostService::class,
+    PostViewServiceInterface::class => PostViewService::class,
 ]);
 
 return $container;

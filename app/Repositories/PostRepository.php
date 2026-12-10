@@ -46,6 +46,27 @@ final class PostRepository implements PostRepositoryInterface
         return $row === null ? null : $this->mapPost($row);
     }
 
+    public function tryRegisterView(int $postId, string $ip): bool
+    {
+        return $this->db->transaction(function () use ($postId, $ip): bool {
+            $inserted = $this->db->execute(
+                'INSERT IGNORE INTO post_views (post_id, ip, viewed_at) VALUES (:post_id, :ip, NOW())',
+                ['post_id' => $postId, 'ip' => $ip]
+            );
+
+            if ($inserted === 0) {
+                return false;
+            }
+
+            $this->db->execute(
+                'UPDATE posts SET views = views + 1 WHERE id = :id',
+                ['id' => $postId]
+            );
+
+            return true;
+        });
+    }
+
     public function categoriesByPost(int $postId): array
     {
         $rows = $this->db->select(
