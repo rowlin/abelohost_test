@@ -12,6 +12,7 @@ return array(
     'Repositories\\' => array($baseDir . '/Repositories'),
     'Models\\' => array($baseDir . '/Models'),
     'Interfaces\\' => array($baseDir . '/Interfaces'),
+    'Database\\' => array($baseDir . '/Database'),
     'Core\\' => array($baseDir . '/Core'),
     'Controllers\\' => array($baseDir . '/Controllers'),
 );

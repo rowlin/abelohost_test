@@ -11,4 +11,8 @@ interface DbInterface
     public function selectOne(string $query, array $params = []): ?array;
 
     public function execute(string $query, array $params = []): int;
+
+    public function insert(string $query, array $params = []): int;
+
+    public function transaction(callable $callback): mixed;
 }

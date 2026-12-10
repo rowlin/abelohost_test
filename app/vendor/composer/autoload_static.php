@@ -30,6 +30,10 @@ class ComposerStaticInit7b75e8ae3546009c261c7a0e0ce55e53
         array (
             'Interfaces\\' => 11,
         ),
+        'D' => 
+        array (
+            'Database\\' => 9,
+        ),
         'C' => 
         array (
             'Core\\' => 5,
@@ -61,6 +65,10 @@ class ComposerStaticInit7b75e8ae3546009c261c7a0e0ce55e53
         'Interfaces\\' => 
         array (
             0 => __DIR__ . '/../..' . '/Interfaces',
+        ),
+        'Database\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Database',
         ),
         'Core\\' => 
         array (
