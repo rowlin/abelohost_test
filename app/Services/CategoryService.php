@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Services;
 
-use Contracts\CategoryRepositoryInterface;
-use Contracts\CategoryServiceInterface;
+use Interfaces\CategoryRepositoryInterface;
+use Interfaces\CategoryServiceInterface;
 
 final class CategoryService implements CategoryServiceInterface
 {

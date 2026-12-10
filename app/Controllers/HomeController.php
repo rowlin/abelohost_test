@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Controllers;
 
-use Contracts\CategoryServiceInterface;
-use Contracts\PostServiceInterface;
+use Interfaces\CategoryServiceInterface;
+use Interfaces\PostServiceInterface;
 use Core\Controller;
 use Core\Interfaces\RenderInterface;
 

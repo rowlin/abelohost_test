@@ -26,11 +26,14 @@ class ComposerStaticInit7b75e8ae3546009c261c7a0e0ce55e53
         array (
             'Models\\' => 7,
         ),
+        'I' => 
+        array (
+            'Interfaces\\' => 11,
+        ),
         'C' => 
         array (
             'Core\\' => 5,
             'Controllers\\' => 12,
-            'Contracts\\' => 10,
         ),
     );
 
@@ -55,6 +58,10 @@ class ComposerStaticInit7b75e8ae3546009c261c7a0e0ce55e53
         array (
             0 => __DIR__ . '/../..' . '/Models',
         ),
+        'Interfaces\\' => 
+        array (
+            0 => __DIR__ . '/../..' . '/Interfaces',
+        ),
         'Core\\' => 
         array (
             0 => __DIR__ . '/../..' . '/Core',
@@ -62,10 +69,6 @@ class ComposerStaticInit7b75e8ae3546009c261c7a0e0ce55e53
         'Controllers\\' => 
         array (
             0 => __DIR__ . '/../..' . '/Controllers',
-        ),
-        'Contracts\\' => 
-        array (
-            0 => __DIR__ . '/../..' . '/Contracts',
         ),
     );
 

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Repositories;
 
-use Contracts\CategoryRepositoryInterface;
+use Interfaces\CategoryRepositoryInterface;
 use Core\Interfaces\DbInterface;
 use Models\Category;
 

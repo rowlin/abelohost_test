@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Repositories;
 
-use Contracts\PostRepositoryInterface;
+use Interfaces\PostRepositoryInterface;
 use Core\Interfaces\DbInterface;
 use DateTimeImmutable;
 use Models\Post;

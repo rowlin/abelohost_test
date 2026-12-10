@@ -13,7 +13,7 @@
             "Models\\": "Models/",
             "Repositories\\": "Repositories/",
             "Services\\": "Services/",
-            "Contracts\\": "Contracts/"
+            "Interfaces\\": "Interfaces/"
         }
     }
 }

@@ -2,10 +2,10 @@
 
 declare(strict_types=1);
 
-use Contracts\CategoryRepositoryInterface;
-use Contracts\CategoryServiceInterface;
-use Contracts\PostRepositoryInterface;
-use Contracts\PostServiceInterface;
+use Interfaces\CategoryRepositoryInterface;
+use Interfaces\CategoryServiceInterface;
+use Interfaces\PostRepositoryInterface;
+use Interfaces\PostServiceInterface;
 use Core\Container;
 use Core\Db;
 use Core\Exceptions\NotFoundException;

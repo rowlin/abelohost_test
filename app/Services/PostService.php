@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace Services;
 
-use Contracts\PostRepositoryInterface;
-use Contracts\PostServiceInterface;
+use Interfaces\PostRepositoryInterface;
+use Interfaces\PostServiceInterface;
 
 final class PostService implements PostServiceInterface
 {
